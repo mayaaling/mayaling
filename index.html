@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya Ling</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:  #F5F0E8;
+    --sage:   #7B9669;
+    --slate:  #6C8480;
+    --mint:   #BAC8B1;
+    --forest: #404E3B;
+    --muted:  #8A9186;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono:  'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--mono);
+    background: var(--cream);
+    color: var(--forest);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: var(--cream);
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--forest);
+    text-decoration: none;
+    font-style: italic;
+  }
+
+  .nav-logo:hover { color: var(--sage); }
+
+  .nav-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--forest); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .nav-right a {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-right a:hover { color: var(--forest); }
+
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14rem 2rem 6rem;
+  }
+
+  .page-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    color: var(--forest);
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+
+  .body-text {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--forest);
+    margin-bottom: 1.4rem;
+  }
+
+  .body-text a {
+    color: var(--forest);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--mint);
+    transition: text-decoration-color 0.2s;
+  }
+
+  .body-text a:hover { text-decoration-color: var(--sage); }
+
+  .body-text strong {
+    font-weight: 500;
+    color: var(--forest);
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--mint);
+    margin: 4rem 0;
+    opacity: 0.6;
+  }
+
+  .work-heading {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1.15;
+    color: var(--forest);
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+
+  .project {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(186,200,177,0.4);
+  }
+
+  .project:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .project-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--forest);
+    font-style: italic;
+  }
+
+  .project-result {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--sage);
+    white-space: nowrap;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--forest);
+    margin-bottom: 0.9rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--mint);
+    padding: 2px 9px;
+  }
+
+  footer {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 1px solid rgba(186,200,177,0.4);
+  }
+
+  footer a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: var(--forest); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="#about" class="nav-logo">Maya Ling.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <!-- TO EDIT: Replace # with your LinkedIn profile URL -->
+    <a href="#">LinkedIn</a>
+    <!-- TO EDIT: Replace hello@mayaling.com with your real email address (in both places below) -->
+    <a href="mailto:hello@mayaling.com">Email</a>
+  </div>
+</nav>
+
+<main>
+
+  <section id="about">
+    <!-- TO EDIT: Update your name, bio, certifications, and client list below -->
+    <h1 class="page-heading">I'm Maya Ling.</h1>
+
+    <p class="body-text">I'm an SMS strategist for e-commerce brands — helping DTC companies build text channels that actually convert. I work across the full customer lifecycle: list growth, segmentation, flow architecture, campaign planning, and copy.</p>
+
+    <p class="body-text">My approach is data-informed and brand-first. I don't believe in blasting your list. I believe in sending the right message to the right person at the right moment — the kind of text that feels like it was written just for you. The result is higher revenue, lower churn, and subscribers who actually want to hear from you.</p>
+
+    <p class="body-text">I've built SMS programmes for brands in skincare, fashion, home goods, supplements, and more. I'm certified across <strong>Postscript</strong>, <strong>Klaviyo</strong>, and <strong>Attentive</strong>, and I've worked with over 40 brands in the last nine years.</p>
+
+    <p class="body-text">Recent clients include <strong>Verdant</strong>, <strong>Kaleidoscope</strong>, <strong>Northlight</strong>, <strong>Ora Health</strong>, <strong>Fern Studio</strong>, and <strong>Basecamp Co.</strong></p>
+
+    <p class="body-text">If you'd like to work together, reach me at <a href="mailto:hello@mayaling.com">hello@mayaling.com</a>.</p>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section id="work">
+    <h2 class="work-heading">Client projects.</h2>
+
+    <!-- TO EDIT: Each .project block is one case study. Update title, result, description, and tags. -->
+    <!-- To add a new project: copy one entire .project block and paste it before the closing </section> tag -->
+
+    <div class="project">
+      <div class="project-header">
+        <span class="project-title">Abandoned Cart Revival</span>
+        <span class="project-result">↑ 34% recovered cart revenue</span>
+      </div>
+      <p class="project-desc">Rebuilt a DTC skincare brand's SMS flow from scratch — new segmentation, tighter copy, and a 3-touch sequence that felt human, not automated. Replaced a single generic message with a tiered approach based on cart value and customer history.</p>
+      <div class="project-tags">
+        <span class="tag">Flow Strategy</span>
+        <span class="tag">Copywriting</span>
+        <span class="tag">Skincare</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <span class="project-title">BFCM Campaign Suite</span>
+        <span class="project-result">↑ 2.1× revenue vs prior year</span>
+      </div>
+      <p class="project-desc">Full Black Friday / Cyber Monday SMS strategy for a fashion brand — 6-week build, 12 sends, zero unsubscribes above baseline. Treated the list like a VIP channel, not a broadcast. Early access, exclusive drops, and copy that rewarded loyalty.</p>
+      <div class="project-tags">
+        <span class="tag">Campaign Planning</span>
+        <span class="tag">Fashion</span>
+        <span class="tag">BFCM</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <span class="project-title">List Growth Engine</span>
+        <span class="project-result">↑ 3× subscribers in 90 days</span>
+      </div>
+      <p class="project-desc">Designed and deployed a multi-channel list growth strategy for a home goods brand — pop-ups, post-purchase opt-ins, and loyalty integrations all feeding one clean, well-segmented list. Growth without sacrificing quality.</p>
+      <div class="project-tags">
+        <span class="tag">List Growth</span>
+        <span class="tag">Home Goods</span>
+        <span class="tag">Integrations</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <span class="project-title">Retention Programme</span>
+        <span class="project-result">↑ 28% repeat purchase rate</span>
+      </div>
+      <p class="project-desc">Built a post-purchase SMS retention programme for a supplement brand — welcome, education, replenishment, and loyalty flows working as one cohesive system. Turned one-time buyers into regulars through timing, tone, and relevance.</p>
+      <div class="project-tags">
+        <span class="tag">Retention</span>
+        <span class="tag">Supplements</span>
+        <span class="tag">Lifecycle</span>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Maya Ling</span>
+  <!-- TO EDIT: Replace hello@mayaling.com with your real email address -->
+  <a href="mailto:hello@mayaling.com">hello@mayaling.com</a>
+</footer>
+
+</body>
+</html>
